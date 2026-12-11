@@ -1,28 +1,26 @@
-WHY WAIT? BUY ZERO DOWN - ALL PROGRAM PAGES REVIEW BUILD
+WHY WAIT? BUY ZERO DOWN — LIVE HUBSPOT CONNECTIONS
 
-EASIEST REVIEW WITHOUT INSTALLING ANY SOFTWARE:
-1. Extract this ZIP, keeping the folders in place.
-2. Open the 'whywaitbuyzerodown' folder.
-3. Open 'preview'.
-4. Double-click 'index.html' to view the program directory.
-5. Click all five guide cards to review their content.
+1) Extract this ZIP.
+2) Open the inside 'whywaitbuyzerodown' folder. Select ALL CONTENTS.
+3) In github.com/metloans/whywaitbuyzerodown -> Add file -> Upload files,
+   upload those contents to the ROOT of the existing main branch.
+4) Commit changes. Vercel should deploy the new commit automatically.
+5) Open Vercel Deployments, confirm Ready, click Visit.
+6) Open /next-step?program=home-advantage&mode=call and test the form.
+7) Select Schedule an Appointment to test the real HubSpot booking calendar.
 
-Offline preview caveat: This read-only preview substitutes gradient backgrounds for photos and does not include an interactive eligibility quiz. It is meant for easy page-by-page review, not hosting.
+The site no longer displays demo notices and does not require a Vercel
+activation flag. Published HubSpot integrations will receive REAL submissions.
+Use your OWN test information, not a consumer's, until compliance and data
+handling checks are complete. The /privacy page uses metloans@gmail.com as the
+listed contact address; review whether you want this publicly visible.
 
-PREVIEW THE WORKING NEXT.JS WEBSITE ON VERCEL:
-1. On Vercel, choose to import a project using a folder.
-2. Select the extracted 'whywaitbuyzerodown' folder (the one containing 'package.json').
-3. Vercel should detect Next.js. Keep default build settings.
-4. Deploy on a Vercel preview URL. Do not connect the GoDaddy domain yet.
-5. Test the questionnaire and five link buttons on the hosted preview.
+HubSpot checks: set real-time form notifications to Michael; confirm all fields
+are connected; ensure consent isn't prechecked; add the deployed site domain
+under Advanced Tracking so valid form submissions aren't marked as spam;
+connect Google calendar; verify a meeting actually creates a calendar event.
 
-DO NOT LAUNCH FOR REAL CONSUMER LEADS YET. Site is an educational demo; licensing, NMLS/advertising disclosures, privacy/consent, lender routing, image licensing and actual lead security must be approved and implemented before public use.
+Telephone scheduling currently does not guarantee collecting the customer's
+phone number; resolve this in HubSpot before public advertising.
 
-Read QA_REPORT.md for precisely what was and was not tested.
-
-
-NEW: HubSpot Request a Call form has been integrated into the Next.js source.
-It is safely disabled by default until approved.
-See HUBSPOT-SETUP.md for verified IDs, remaining setup and activation instructions.
-Do not publish actual lead capture without reviewing privacy, consent, lender identity,
-HubSpot field mappings, notifications and program routing.
+Neither GitHub nor Vercel was changed by creation of this ZIP.

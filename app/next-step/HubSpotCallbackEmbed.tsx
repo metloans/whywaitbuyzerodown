@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import Link from 'next/link';
 
 // HubSpot supplied public new-form embed; no API tokens are used.
 // Re-insert the hosted script on page mount so client-side Next.js navigation
@@ -20,7 +21,7 @@ export default function HubSpotCallbackEmbed({programTitle}:{programTitle:string
   return <div className="nextHubSpotLive" aria-label="HubSpot callback request form">
     <div className="nextHubSpotContext">
       <strong>Program you're asking about: {programTitle}</strong>
-      <span>Please enter or confirm this program in the form. Automatic CRM-field prefill has not been verified.</span>
+      <span>Please choose this program in the form if it is not already selected.</span>
     </div>
     {loadError&&<p className="nextHubSpotError" role="alert">The callback form could not load. Please check your connection or browser privacy settings and try again.</p>}
     <div ref={formHost} className="hs-form-frame"
@@ -28,6 +29,6 @@ export default function HubSpotCallbackEmbed({programTitle}:{programTitle:string
       data-form-id="155b576f-332a-405a-843f-ac7fc3ef32cb"
       data-portal-id="248335580"
     />
-    <p className="nextHubSpotDisclosure">Submitted information goes to the independent Why Wait? Buy Zero Down HubSpot account. Review the form's privacy and contact-consent language before submitting. Do not include Social Security numbers, banking details, or documents.</p>
+    <p className="nextHubSpotDisclosure">Your request is handled through HubSpot by the Why Wait? Buy Zero Down team. Read our privacy notice and the contact-consent information in the form before submitting. Please do not include Social Security numbers, banking information, or financial documents. <Link href="/privacy" className="nextFooterPrivacyLink">Privacy Notice</Link></p>
   </div>;
 }

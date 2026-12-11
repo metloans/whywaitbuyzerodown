@@ -1,46 +1,40 @@
-# Why Wait? Buy Zero Down — Washington launch prototype
+# Why Wait? Buy Zero Down — HubSpot callback + meetings activation
 
-A responsive Next.js prototype for an independent multi-lender mortgage lead-generation brand.
+This Next.js project is configured to show the **real published HubSpot Request a Call form** and the **real HubSpot Meetings booking calendar**, with no visitor-facing demo notices. The five mortgage program pages link to both options at `/next-step`.
 
-## Review without installing Node.js
+## Deploy to existing GitHub / Vercel site
 
-Extract the ZIP and double-click `preview/index.html`. This is a **read-only offline review of all five program pages**, using local CSS and gradient image placeholders. The working questionnaire and navigation run in the Next.js project after Vercel deployment.
+1. Unzip this archive.
+2. **Open the inner `whywaitbuyzerodown` folder and upload its contents** at the root of `metloans/whywaitbuyzerodown` on GitHub's `main` branch. In particular, ensure GitHub accepts changes to the existing `app` folder. `package.json` stays at repository root.
+3. Commit the changes. The already-connected Vercel project should rebuild automatically.
+4. In Vercel **Deployments**, confirm the newest commit is **Ready**. Open your production Vercel URL and visit `/next-step?program=home-advantage&mode=call`.
+5. Test both tabs, then the program-specific links on all five guides.
 
-See `START-HERE.txt` and `QA_REPORT.md` for instructions and test limitations.
+No new environment variables are needed for these two integrations. Public HubSpot embed IDs and the public meeting link are configured in the source code, NOT private API tokens.
 
-## Run locally
+## Live integrations
 
-1. Install Node.js 20+.
-2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open http://localhost:3000.
+- Callback form: `app/next-step/HubSpotCallbackEmbed.tsx` (HubSpot portal `248335580`, form `155b576f-332a-405a-843f-ac7fc3ef32cb`).
+- Calendar: `app/next-step/HubSpotMeetingEmbed.tsx` (`https://meetings-na2.hubspot.com/michael-r`). Includes HubSpot's external meeting widget and a direct booking link if the widget is blocked.
+- Program pages: VA, USDA, WSHFC Home Advantage, House Key Opportunity, and Covenant.
+- Privacy Notice: `/privacy`. Based on stated site ownership and independent account setup; **review the published contact address and all privacy/licensing language before marketing publicly**.
+- Confirmation page: `/thank-you`, available if you later switch the HubSpot form from an inline confirmation to a redirect. The current HubSpot form's submit behavior remains controlled by the HubSpot dashboard.
 
-## Production deployment
+## Required HubSpot checks
 
-1. Create a private Git repository for the project.
-2. Import it into a commercial-usage-compatible Next.js hosting plan (e.g., Vercel Pro).
-3. Test on the host's preview URL first.
-4. After approval, add `whywaitbuyzerodown.com` and `www.whywaitbuyzerodown.com` as custom domains and follow the host's DNS instructions in GoDaddy.
-5. Do not enable search indexing until the site has complete, reviewed licensing, provider identity, privacy and consent disclosures.
+- In HubSpot forms, ensure **every field is connected to a CRM property**, especially Mortgage Program of Interest and Contact Consent.
+- Ensure the request checkbox is **unchecked by default** and distinguish requested contact from optional marketing consent.
+- Turn on **real-time submission notifications to Michael Ross** under the form's Submission settings. Website code cannot do that by itself.
+- Add the actual Vercel hostname as an **Additional site domain** under HubSpot's Advanced Tracking / Tracking Code settings. Otherwise valid external form submissions may be marked spam.
+- The program pages pass a likely `mortgage_program_of_interest` query parameter. **Confirm the internal HubSpot property name and test one contact record**; prefill is not guaranteed if the internal property name differs.
+- The HubSpot meeting form currently asks for name/email, not phone. For phone consultations, either collect a phone number on the booking form through available HubSpot options or ask a test booking contact to submit the callback form with the same email. Do not assume phone numbers were captured from bookings.
+- Connect the intended Google calendar and verify time zones and availability so bookings are conflict-free. Zoom is not connected.
 
-## Deliberate demo limitations
+The site uses `robots: noindex` until advertising, provider/NMLS, privacy, contact consent and any referral-fee/compliance review is complete. It does not run underwriting or collect loan applications. **The live callbacks and appointments become publicly accessible once deployed**, so test with your own information rather than real customer details until those reviews are complete.
 
-- A HubSpot callback form integration is included but gated off by default; no personal-data collection or CRM submission occurs through the website until specifically approved and enabled.
-- No real lender matching; state and lender routing must be implemented after licensing/consent/compensation review.
-- Quiz is educational only; results are not an underwriting decision.
-- Calculator excludes several potential housing costs and is illustrative.
-- External Unsplash photo and Google Fonts require internet access. Replace with appropriately licensed, locally hosted production assets.
-- `robots: noindex` is intentional until compliance and content review are complete.
+## Build checks performed here
 
-## Before launch
-
-Confirm the legal entity operating the website, NMLS and Washington DFI advertising requirements, lead recipient licensing, RESPA Section 8 compliance, consent to contact and lead sharing, privacy policy, security/data retention practices, analytics consent, and current accuracy of program information. Obtain legal/compliance approval.
-
-
-## Next-step request/scheduling preview (December 2026)
-
-Every program page links to `/next-step?program=<slug>&mode=call|schedule`. The callback path contains a HubSpot form embed that only loads after explicit approval; the calendar remains a non-submitting preview until a public meeting URL is supplied. Setup and activation requirements are in `HUBSPOT-SETUP.md`. Return-to-results links only appear when quiz results are saved in the current browsing session. No GitHub, Vercel or GoDaddy settings were changed by this ZIP.
-
-
-### HubSpot callback form integrated (approval gated)
-The supplied HubSpot hosted form (portal 248335580) is in `app/next-step/HubSpotCallbackEmbed.tsx`, but it is *not activated by default*. See `HUBSPOT-SETUP.md` for precise activation instructions and required verification. Appointment scheduling still requires a HubSpot Meetings URL.
+- 13 TS/TSX source files transpile-parse without syntax errors.
+- The stylesheet parsed without CSS syntax errors.
+- All intended routes and integration IDs were found in the source.
+- A complete `next build`, the hosted third-party widgets, actual submissions and bookings must be verified in Vercel/browser. This working environment cannot access `registry.npmjs.org` (DNS `EAI_AGAIN`).

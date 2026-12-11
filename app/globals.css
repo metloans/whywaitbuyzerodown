@@ -106,3 +106,42 @@
 .nextHubSpotDisclosure{font-size:11px;line-height:1.7;color:#6b8186;margin:0}
 
 .nextHubSpotError{border:1px solid #e3a7a7;background:#fff5f5;border-radius:10px;padding:12px 15px;color:#842f2f;font-size:13px}
+
+/* Activated HubSpot contact and scheduling integrations */
+.nextHubSpotMeeting{display:grid;gap:15px;min-width:0}
+.nextBookingIntro{display:flex;gap:12px;align-items:flex-start;background:#eaf8f3;border:1px solid #c9e7de;border-radius:12px;padding:16px;color:#176458}
+.nextBookingIntro>svg{flex-shrink:0;margin-top:2px}
+.nextBookingIntro strong,.nextBookingIntro span{display:block}
+.nextBookingIntro strong{font-size:14px}
+.nextBookingIntro span{font-size:12px;line-height:1.65;margin-top:4px;color:#4b7269}
+.nextMeetingsFrame{width:100%;min-height:640px;background:#fff;border:1px solid #dbeae7;border-radius:13px;overflow:hidden}
+.nextMeetingsFrame iframe{display:block;width:100%;min-height:640px;border:0}
+.nextMeetingFallback{display:inline-flex;align-items:center;gap:8px;color:#087e70;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.nextMeetingFallback:hover{color:#0d584f}
+.nextPhoneNotice{font-size:12px;line-height:1.75;color:#5c7477;background:#f3f8f7;border-left:3px solid #0b9f87;padding:13px 15px;margin:0}
+.nextFooterPrivacyLink{color:#79e0d0!important;text-decoration:underline}
+.nextHubSpotLive>.hs-form-frame{min-height:440px}
+@media(max-width:650px){.nextMeetingsFrame,.nextMeetingsFrame iframe{min-height:700px}.nextBookingIntro{padding:13px}.nextHubSpotLive>.hs-form-frame{min-height:500px}}
+.resultNextActions{display:grid;gap:12px;margin:24px 0 14px}
+.resultNextActions .primary{width:100%;justify-content:center}
+.resultScheduleLink{display:flex;align-items:center;justify-content:center;gap:9px;color:#008f7e;font-weight:800;font-size:14px;padding:12px}
+.resultScheduleLink:hover{text-decoration:underline}
+.privacyPage{background:#f6faf9;min-height:100vh}
+.privacyIntro{padding:65px 0 20px}
+.privacyIntro span{font-size:11px;letter-spacing:2px;font-weight:800;color:#008d78}
+.privacyIntro h1{font:800 clamp(37px,4vw,53px)/1.17 Manrope,sans-serif;letter-spacing:-1.6px;margin:14px 0}
+.privacyIntro p{max-width:780px;line-height:1.8;color:#5e7881}
+.privacyBody{background:white;max-width:950px;margin:20px auto 65px;padding:35px 46px;border:1px solid #e2eeea;border-radius:18px}
+.privacyBody h2{font:800 21px Manrope,sans-serif;margin-top:35px}
+.privacyBody p,.privacyBody li{font-size:14px;line-height:1.85;color:#486575}
+.privacyBody ul{padding-left:23px}
+.privacyBody a{color:#008d79;text-decoration:underline}
+@media(max-width:650px){.privacyIntro{padding-top:40px}.privacyBody{padding:24px 22px;margin:15px 20px 45px}}
+.nextThanks{max-width:740px;margin:30px auto 90px;background:white;text-align:center;border:1px solid #dcebe6;box-shadow:0 25px 70px #123e4520;border-radius:20px;padding:65px 55px;display:grid;justify-items:center;gap:16px}
+.nextThanks>svg{color:#009f85}
+.nextThanks h1{font:800 clamp(33px,4vw,48px)/1.18 Manrope,sans-serif;margin:0;letter-spacing:-1.4px}
+.nextThanks>p{line-height:1.75;color:#576f79}
+.nextThanksLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
+.nextThanksLinks>a:not(.nextSolidButton){color:#008e7c;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800}
+@media(max-width:650px){.nextThanks{padding:35px 24px;margin:14px auto 50px}}
+.nextHubSpotDisclosure .nextFooterPrivacyLink{color:#087e6e!important}
