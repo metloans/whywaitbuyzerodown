@@ -19,3 +19,10 @@ PREVIEW THE WORKING NEXT.JS WEBSITE ON VERCEL:
 DO NOT LAUNCH FOR REAL CONSUMER LEADS YET. Site is an educational demo; licensing, NMLS/advertising disclosures, privacy/consent, lender routing, image licensing and actual lead security must be approved and implemented before public use.
 
 Read QA_REPORT.md for precisely what was and was not tested.
+
+
+NEW: HubSpot Request a Call form has been integrated into the Next.js source.
+It is safely disabled by default until approved.
+See HUBSPOT-SETUP.md for verified IDs, remaining setup and activation instructions.
+Do not publish actual lead capture without reviewing privacy, consent, lender identity,
+HubSpot field mappings, notifications and program routing.

@@ -25,7 +25,7 @@ See `START-HERE.txt` and `QA_REPORT.md` for instructions and test limitations.
 
 ## Deliberate demo limitations
 
-- No lead form, personal-data collection, CRM integration or external submission.
+- A HubSpot callback form integration is included but gated off by default; no personal-data collection or CRM submission occurs through the website until specifically approved and enabled.
 - No real lender matching; state and lender routing must be implemented after licensing/consent/compensation review.
 - Quiz is educational only; results are not an underwriting decision.
 - Calculator excludes several potential housing costs and is illustrative.
@@ -35,3 +35,12 @@ See `START-HERE.txt` and `QA_REPORT.md` for instructions and test limitations.
 ## Before launch
 
 Confirm the legal entity operating the website, NMLS and Washington DFI advertising requirements, lead recipient licensing, RESPA Section 8 compliance, consent to contact and lead sharing, privacy policy, security/data retention practices, analytics consent, and current accuracy of program information. Obtain legal/compliance approval.
+
+
+## Next-step request/scheduling preview (December 2026)
+
+Every program page links to `/next-step?program=<slug>&mode=call|schedule`. The callback path contains a HubSpot form embed that only loads after explicit approval; the calendar remains a non-submitting preview until a public meeting URL is supplied. Setup and activation requirements are in `HUBSPOT-SETUP.md`. Return-to-results links only appear when quiz results are saved in the current browsing session. No GitHub, Vercel or GoDaddy settings were changed by this ZIP.
+
+
+### HubSpot callback form integrated (approval gated)
+The supplied HubSpot hosted form (portal 248335580) is in `app/next-step/HubSpotCallbackEmbed.tsx`, but it is *not activated by default*. See `HUBSPOT-SETUP.md` for precise activation instructions and required verification. Appointment scheduling still requires a HubSpot Meetings URL.
